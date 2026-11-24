@@ -57,7 +57,9 @@ const projectsData: ProjectItem[] = [
     category: "Full Stack Web & AI",
     accent: "#f97316",
     gradient: "from-orange-500/25 via-amber-600/15 to-slate-900",
-    images: ["/projects/dimsio-1.jpg", "/projects/dimsio-2.jpg"],
+    images: ["/projects/dimsio-1.jpg", "/projects/dimsio-2.jpg", "/projects/dimsio-3.jpg", "/projects/dimsio-4.jpg", "/projects/dimsio-5.jpg",
+      "/projects/dimsio-6.jpg", "/projects/dimsio-7.jpg", "/projects/dimsio-8.jpg", "/projects/dimsio-9.jpg", "/projects/dimsio-10.jpg", "/projects/dimsio-11.jpg", "/projects/dimsio-12.jpg",
+    ],
     shortDesc:
       "Aplikasi kasir (POS) berbasis web yang dilengkapi AI Assistant untuk mendukung operasional bisnis, manajemen menu, transaksi, dan pencatatan pengeluaran.",
     fullDesc:
@@ -78,7 +80,7 @@ const projectsData: ProjectItem[] = [
     category: "IoT & Embedded AI",
     accent: "#38bdf8",
     gradient: "from-sky-500/25 via-blue-600/15 to-slate-900",
-    images: ["/projects/emisi-1.jpg", "/projects/emisi-2.jpg"],
+    images: ["/projects/emisi-1.jpg", "/projects/emisi-2.jpg", "/projects/emisi-3.jpg", "/projects/emisi-4.jpg", "/projects/emisi-5.jpg"],
     shortDesc:
       "Sistem portabel berbasis ESP32 untuk memantau emisi gas buang CO dan HC kendaraan secara real-time menggunakan metode Fuzzy Mamdani dan aplikasi Blynk.",
     fullDesc:
@@ -106,7 +108,7 @@ const projectsData: ProjectItem[] = [
     category: "Environmental Instrumentation",
     accent: "#34d399",
     gradient: "from-emerald-500/25 via-teal-600/15 to-slate-900",
-    images: ["/projects/partikulat-1.jpg", "/projects/partikulat-2.jpg"],
+    images: ["/projects/partikulat-1.jpg", "/projects/partikulat-2.jpg", "/projects/partikulat-3.jpg", "/projects/partikulat-4.jpg", "/projects/partikulat-5.jpg", "/projects/partikulat-6.jpg"],
     shortDesc:
       "Sistem pemantauan partikulat udara ambien berbasis Arduino dan sensor lingkungan untuk pengukuran kualitas udara secara real-time.",
     fullDesc:

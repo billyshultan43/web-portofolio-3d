@@ -11,27 +11,27 @@ interface ChatMessage {
 }
 
 const quickPrompts = [
-  "Siapa tim di balik website ini?",
-  "Layanan apa saja yang tersedia?",
-  "Tech stack yang dipakai?",
-  "Cara order / konsultasi proyek?",
+  "Pengalaman kerja Billy?",
+  "Sertifikasi & pendidikan?",
+  "Proyek IoT & Web apa saja?",
+  "Kontak & WhatsApp Billy?",
 ];
 
 function getBotReply(question: string): string {
   const q = question.toLowerCase();
-  if (q.includes("siapa") || q.includes("tim") || q.includes("anggota")) {
-    return "Kami adalah tim engineering beranggotakan 2 orang: DEV 01 fokus pada Frontend, 3D Web & UI/UX, sedangkan DEV 02 fokus pada Backend, Database & Cloud System.";
+  if (q.includes("pengalaman") || q.includes("kerja") || q.includes("experience")) {
+    return "Billy adalah Electrical & Instrumentation Technician di PT Maju Selaras Instrumindo (Des 2023–sekarang) yang menangani HVAS, WQMS, kalibrasi pra-KAN, USEPA Method 5/17/26/29, serta commissioning di Indonesia & Malaysia. Sebelumnya ia juga Asisten Lab Teknik Elektro UMB (2021–2023) dan Asisten Teknisi HVAC di Bil-Q Teknik Cool (2018–2021).";
   }
-  if (q.includes("layanan") || q.includes("jasa") || q.includes("buat")) {
-    return "Kami melayani pembuatan Website Company Profile, Portofolio Interaktif, Sistem Manajemen / Portal Web Fullstack, Dashboard IoT, hingga Aplikasi Kasir (POS).";
+  if (q.includes("sertifikasi") || q.includes("pendidikan") || q.includes("kuliah") || q.includes("bnsp")) {
+    return "Billy lulusan S1 Teknik Elektro Universitas Mercu Buana (IPK 3,50/4,00) dan tersertifikasi BNSP Level 6 Industrial Automation (2024) serta Isokinetic Sampling Methods (2026).";
   }
-  if (q.includes("tech") || q.includes("stack") || q.includes("bahasa")) {
-    return "Tech stack utama kami meliputi React, Next.js, TypeScript, Tailwind CSS, Three.js, Node.js, Laravel, dan Supabase.";
+  if (q.includes("proyek") || q.includes("project") || q.includes("iot") || q.includes("web")) {
+    return "Beberapa proyek unggulannya: (1) Dimsio Web POS + AI Assistant (Laravel & MySQL, 2026), (2) IoT Vehicle Exhaust Emission Monitoring berbasis ESP32 & Fuzzy Mamdani (2024), (3) Ambient Particulate Monitoring System peraih Bronze Award 2024, dan (4) End-to-End WQMS & HVAS Dashboard.";
   }
-  if (q.includes("order") || q.includes("harga") || q.includes("kontak") || q.includes("konsultasi")) {
-    return "Anda bisa langsung mengisi form 'Get In Touch' di bagian Contact atau klik tombol WhatsApp di halaman ini untuk diskusi gratis mengenai proyek Anda!";
+  if (q.includes("kontak") || q.includes("wa") || q.includes("whatsapp") || q.includes("email") || q.includes("linkedin")) {
+    return "Anda dapat menghubungi Billy via WhatsApp di +62 857-1161-6091, Email ke billyshultan00@email.com, atau terhubung melalui LinkedIn: linkedin.com/in/billyshultan.";
   }
-  return "Terima kasih atas pertanyaannya! Untuk diskusi teknis lebih detail dengan tim 2 orang kami, silakan kirim pesan lewat form Contact atau klik ikon WhatsApp di bawah ya.";
+  return "Halo! Saya asisten virtual CV Billy Shultan Al Hadiy. Anda bisa menanyakan pengalaman kerja, sertifikasi BNSP, proyek IoT & Laravel, atau kontak langsung Billy.";
 }
 
 export default function FloatingChatbot() {
@@ -41,7 +41,7 @@ export default function FloatingChatbot() {
     {
       id: "welcome",
       sender: "bot",
-      text: "Halo! Saya AI Assistant dari Duo Creative Lab. Ada yang ingin ditanyakan tentang tim atau layanan kami?",
+      text: "Halo! Saya AI Assistant untuk portofolio Billy Shultan Al Hadiy. Silakan pilih pertanyaan cepat di bawah atau ketik pertanyaan Anda.",
     },
   ]);
 
@@ -71,7 +71,6 @@ export default function FloatingChatbot() {
 
   return (
     <div className="fixed bottom-6 right-6 z-50">
-      {/* Jendela Chat AI */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -81,7 +80,6 @@ export default function FloatingChatbot() {
             transition={{ duration: 0.25 }}
             className="mb-4 w-[330px] sm:w-[370px] rounded-3xl bg-[#081126]/95 backdrop-blur-xl border border-blue-800/80 shadow-2xl overflow-hidden"
           >
-            {/* Header Chatbot */}
             <div className="px-5 py-4 bg-gradient-to-r from-blue-950 via-[#0d1b3e] to-orange-950/60 border-b border-blue-800/60 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-400">
@@ -89,11 +87,11 @@ export default function FloatingChatbot() {
                 </div>
                 <div>
                   <div className="text-sm font-extrabold text-white flex items-center gap-1.5">
-                    <span>Duo AI Assistant</span>
+                    <span>Billy CV Assistant</span>
                     <Sparkles className="w-3.5 h-3.5 text-orange-400" />
                   </div>
                   <div className="text-[11px] font-mono text-emerald-400">
-                    ● Online Ready
+                    ● Interactive Resume Bot
                   </div>
                 </div>
               </div>
@@ -106,7 +104,6 @@ export default function FloatingChatbot() {
               </button>
             </div>
 
-            {/* Area Percakapan */}
             <div className="p-4 h-64 overflow-y-auto space-y-3">
               {messages.map((msg) => (
                 <div
@@ -128,8 +125,7 @@ export default function FloatingChatbot() {
               ))}
             </div>
 
-            {/* Pertanyaan Cepat */}
-            <div className="px-4 pb-2 flex gap-1.5 overflow-x-auto no-scrollbar">
+            <div className="px-4 pb-2 flex gap-1.5 overflow-x-auto">
               {quickPrompts.map((prompt) => (
                 <button
                   key={prompt}
@@ -141,7 +137,6 @@ export default function FloatingChatbot() {
               ))}
             </div>
 
-            {/* Input Pesan */}
             <form
               onSubmit={handleSubmit}
               className="p-3 border-t border-blue-900/60 flex items-center gap-2"
@@ -150,7 +145,7 @@ export default function FloatingChatbot() {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Tanya sesuatu..."
+                placeholder="Tanya tentang Billy..."
                 className="flex-1 px-3.5 py-2 rounded-xl bg-[#050b1a] border border-blue-900/70 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400"
               />
               <button
@@ -164,12 +159,11 @@ export default function FloatingChatbot() {
         )}
       </AnimatePresence>
 
-      {/* Tombol Bulat Melayang */}
       <motion.button
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.94 }}
         onClick={() => setIsOpen((prev) => !prev)}
-        aria-label="Open AI Chatbot"
+        aria-label="Open CV AI Chatbot"
         className="w-14 h-14 rounded-full bg-gradient-to-br from-sky-500 via-blue-600 to-orange-500 p-0.5 shadow-[0_0_25px_rgba(56,189,248,0.45)] cursor-pointer ml-auto flex items-center justify-center"
       >
         <div className="w-full h-full rounded-full bg-[#060d1f] flex items-center justify-center text-white">

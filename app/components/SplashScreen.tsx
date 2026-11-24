@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
-import DuoPhoto3D from "./DuoPhoto3D";
+import SoloPhoto3D from "./SoloPhoto3D";
 import {
   GithubIcon,
   LinkedinIcon,
@@ -17,7 +17,7 @@ export default function SplashScreen() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setVisible(false);
-    }, 4200);
+    }, 4000);
     return () => clearTimeout(timer);
   }, []);
 
@@ -35,30 +35,30 @@ export default function SplashScreen() {
           <div className="pointer-events-none absolute -top-24 left-1/4 h-[520px] w-[260px] -rotate-25 bg-gradient-to-b from-sky-500/25 via-blue-600/10 to-transparent blur-3xl" />
           <div className="pointer-events-none absolute -top-24 right-1/4 h-[520px] w-[260px] rotate-25 bg-gradient-to-b from-sky-500/25 via-blue-600/10 to-transparent blur-3xl" />
 
-          {/* 2 Foto Tim 3D Besar Tanpa Bingkai */}
+          {/* Foto Solo 3D Besar Tanpa Bingkai */}
           <motion.div
             initial={{ y: -25, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.7 }}
-            className="w-[340px] h-[270px] sm:w-[460px] sm:h-[330px]"
+            className="w-[290px] h-[290px] sm:w-[340px] sm:h-[340px]"
           >
-            <DuoPhoto3D className="w-full h-full" scale={1.18} showFrame={false} />
+            <SoloPhoto3D className="w-full h-full" scale={1.12} showFrame={false} />
           </motion.div>
 
-          {/* Nama Tim Besar */}
+          {/* Nama Lengkap */}
           <motion.h1
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.25, duration: 0.6 }}
-            className="mt-1 text-4xl sm:text-6xl font-black tracking-wider text-white text-center uppercase"
+            className="mt-1 px-4 text-3xl sm:text-5xl font-black tracking-wider text-white text-center uppercase"
           >
-            H&amp;B TECHLABS
+            BILLY SHULTAN AL HADIY
           </motion.h1>
 
-          {/* Teks Website Ketik Otomatis */}
-          <div className="mt-3 text-base sm:text-xl font-mono text-slate-300 h-7">
+          {/* Subjudul / URL Ketik Otomatis */}
+          <div className="mt-3 text-sm sm:text-lg font-mono text-sky-300 h-7">
             <TypeAnimation
-              sequence={["www.hblabsagency.com", 2500]}
+              sequence={["Electrical, Instrumentation & IoT Engineer", 2500]}
               speed={45}
               cursor={true}
             />

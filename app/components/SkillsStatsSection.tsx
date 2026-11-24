@@ -2,47 +2,57 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { FolderGit2, Award, Clock, ArrowUpRight, Zap } from "lucide-react";
+import { Briefcase, GraduationCap, Globe2, ArrowUpRight, Zap } from "lucide-react";
 
 const leftSkills = [
-  { name: "React & Next.js", tag: "Frontend", color: "#38bdf8" },
-  { name: "TypeScript", tag: "Language", color: "#60a5fa" },
-  { name: "Tailwind CSS", tag: "Styling", color: "#22d3ee" },
-  { name: "Three.js & Motion", tag: "3D & Anim", color: "#818cf8" },
+  { name: "Air & Water Monitoring", tag: "HVAS / WQMS", color: "#38bdf8" },
+  { name: "USEPA Stack Sampling", tag: "M5, 17, 26, 29", color: "#60a5fa" },
+  { name: "Internal Calibration", tag: "Pre-KAN QC", color: "#22d3ee" },
+  { name: "Electrical & Mechanical", tag: "Troubleshooting", color: "#818cf8" },
 ];
 
 const rightSkills = [
-  { name: "Node.js & Express", tag: "Backend", color: "#fb923c" },
-  { name: "Laravel & PHP", tag: "Framework", color: "#f97316" },
-  { name: "Supabase & SQL", tag: "Database", color: "#34d399" },
-  { name: "REST API & Vercel", tag: "DevOps", color: "#fbbf24" },
+  { name: "IoT & Microcontrollers", tag: "ESP32 / Arduino", color: "#fb923c" },
+  { name: "Laravel & Web Dashboard", tag: "Fullstack Web", color: "#f97316" },
+  { name: "MySQL & Supabase", tag: "Database", color: "#34d399" },
+  { name: "Flutter & SketchUp", tag: "App & 3D CAD", color: "#fbbf24" },
 ];
 
-function AnimatedCounter({ target, suffix = "+" }: { target: number; suffix?: string }) {
-  const [count, setCount] = useState(0);
+function AnimatedCounter({
+  target,
+  decimals = 0,
+  suffix = "",
+}: {
+  target: number;
+  decimals?: number;
+  suffix?: string;
+}) {
+  const [val, setVal] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.5 });
 
   useEffect(() => {
     if (!isInView) return;
-    let start = 0;
-    const duration = 1400; // 1.4 detik
-    const stepTime = Math.max(Math.floor(duration / target), 30);
+    const steps = 35;
+    const increment = target / steps;
+    let current = 0;
 
     const timer = setInterval(() => {
-      start += 1;
-      setCount(start);
-      if (start >= target) {
+      current += increment;
+      if (current >= target) {
+        setVal(target);
         clearInterval(timer);
+      } else {
+        setVal(current);
       }
-    }, stepTime);
+    }, 35);
 
     return () => clearInterval(timer);
   }, [isInView, target]);
 
   return (
     <span ref={ref}>
-      {count}
+      {val.toFixed(decimals)}
       {suffix}
     </span>
   );
@@ -53,7 +63,7 @@ export default function SkillsStatsSection() {
 
   return (
     <section className="max-w-7xl mx-auto px-6 py-16">
-      {/* BAGIAN A: DIAGRAM SKILLS BERCAHAYA SEPERTI DI VIDEO */}
+      {/* DIAGRAM SKILLS BERCAHAYA */}
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -61,11 +71,10 @@ export default function SkillsStatsSection() {
         transition={{ duration: 0.6 }}
         className="relative rounded-3xl bg-[#070f24]/85 border border-blue-900/50 p-6 sm:p-12 overflow-hidden"
       >
-        {/* Cahaya Latar Halus di Tengah */}
         <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-orange-500/10 rounded-full blur-3xl" />
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
-          {/* Kolom Kiri: 4 Node Frontend */}
+          {/* Kolom Kiri: Engineering & Instrumentation */}
           <div className="lg:col-span-4 flex flex-col gap-4">
             {leftSkills.map((skill, idx) => (
               <motion.div
@@ -76,7 +85,7 @@ export default function SkillsStatsSection() {
                 transition={{ delay: idx * 0.1 }}
                 onMouseEnter={() => setActiveSkill(skill.name)}
                 onMouseLeave={() => setActiveSkill(null)}
-                className={`group flex items-center justify-between px-5 py-3.5 rounded-xl bg-[#0b1633] border transition-all cursor-default ${
+                className={`flex items-center justify-between px-5 py-3.5 rounded-xl bg-[#0b1633] border transition-all cursor-default ${
                   activeSkill === skill.name
                     ? "border-sky-400 shadow-[0_0_20px_rgba(56,189,248,0.28)] -translate-x-1"
                     : "border-blue-800/60 hover:border-sky-400/60"
@@ -84,29 +93,27 @@ export default function SkillsStatsSection() {
               >
                 <div className="flex items-center gap-3">
                   <span
-                    className="w-2.5 h-2.5 rounded-full"
+                    className="w-2.5 h-2.5 rounded-full shrink-0"
                     style={{ backgroundColor: skill.color }}
                   />
-                  <span className="font-bold text-sm sm:text-base text-white">
+                  <span className="font-bold text-sm text-white">
                     {skill.name}
                   </span>
                 </div>
-                <span className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-slate-900/90 text-sky-300 border border-sky-500/20">
+                <span className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-slate-900/90 text-sky-300 border border-sky-500/20 shrink-0">
                   {skill.tag}
                 </span>
               </motion.div>
             ))}
           </div>
 
-          {/* Kolom Tengah: Garis Sirkuit SVG Bercahaya + Kotak SKILLS */}
+          {/* Kolom Tengah: Sirkuit SVG & Kotak SKILLS */}
           <div className="lg:col-span-4 relative flex items-center justify-center py-6">
-            {/* Garis Lengkung SVG (Tampil di Layar Desktop) */}
             <svg
               className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none"
               viewBox="0 0 320 280"
               fill="none"
             >
-              {/* Jalur Kiri ke Tengah */}
               {[35, 105, 175, 245].map((yPos, idx) => (
                 <g key={`left-${idx}`}>
                   <path
@@ -130,7 +137,6 @@ export default function SkillsStatsSection() {
                 </g>
               ))}
 
-              {/* Jalur Kanan ke Tengah */}
               {[35, 105, 175, 245].map((yPos, idx) => (
                 <g key={`right-${idx}`}>
                   <path
@@ -155,7 +161,6 @@ export default function SkillsStatsSection() {
               ))}
             </svg>
 
-            {/* Kotak Inti SKILLS di Tengah */}
             <motion.div
               animate={{
                 boxShadow: [
@@ -169,7 +174,7 @@ export default function SkillsStatsSection() {
             >
               <div className="flex items-center gap-1.5 text-[10px] font-mono tracking-widest text-sky-400 uppercase mb-1">
                 <Zap className="w-3.5 h-3.5 text-orange-400" />
-                <span>CORE ENGINE</span>
+                <span>CORE COMPETENCY</span>
               </div>
               <span className="text-2xl sm:text-3xl font-black tracking-widest text-white">
                 SKILLS
@@ -177,7 +182,7 @@ export default function SkillsStatsSection() {
             </motion.div>
           </div>
 
-          {/* Kolom Kanan: 4 Node Backend */}
+          {/* Kolom Kanan: IoT & Software Development */}
           <div className="lg:col-span-4 flex flex-col gap-4">
             {rightSkills.map((skill, idx) => (
               <motion.div
@@ -188,7 +193,7 @@ export default function SkillsStatsSection() {
                 transition={{ delay: idx * 0.1 }}
                 onMouseEnter={() => setActiveSkill(skill.name)}
                 onMouseLeave={() => setActiveSkill(null)}
-                className={`group flex items-center justify-between px-5 py-3.5 rounded-xl bg-[#0b1633] border transition-all cursor-default ${
+                className={`flex items-center justify-between px-5 py-3.5 rounded-xl bg-[#0b1633] border transition-all cursor-default ${
                   activeSkill === skill.name
                     ? "border-orange-400 shadow-[0_0_20px_rgba(249,115,22,0.28)] translate-x-1"
                     : "border-blue-800/60 hover:border-orange-400/60"
@@ -196,14 +201,14 @@ export default function SkillsStatsSection() {
               >
                 <div className="flex items-center gap-3">
                   <span
-                    className="w-2.5 h-2.5 rounded-full"
+                    className="w-2.5 h-2.5 rounded-full shrink-0"
                     style={{ backgroundColor: skill.color }}
                   />
-                  <span className="font-bold text-sm sm:text-base text-white">
+                  <span className="font-bold text-sm text-white">
                     {skill.name}
                   </span>
                 </div>
-                <span className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-slate-900/90 text-orange-300 border border-orange-500/20">
+                <span className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-slate-900/90 text-orange-300 border border-orange-500/20 shrink-0">
                   {skill.tag}
                 </span>
               </motion.div>
@@ -212,30 +217,36 @@ export default function SkillsStatsSection() {
         </div>
       </motion.div>
 
-      {/* BAGIAN B: 3 KARTU STATISTIK ANGKA BERJALAN */}
+      {/* 3 KARTU STATISTIK PENCAPAIAN CV */}
       <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
         {[
           {
-            label: "TOTAL PROJECTS",
-            subtitle: "Innovative web & digital solutions crafted",
-            value: 18,
-            Icon: FolderGit2,
+            label: "YEARS OF EXPERIENCE",
+            subtitle: "Instrumentation, Electrical & IoT Integration",
+            value: 3,
+            decimals: 0,
+            suffix: "+",
+            Icon: Briefcase,
             accent: "text-sky-400",
             borderHover: "hover:border-sky-400/70",
           },
           {
-            label: "CERTIFICATES",
-            subtitle: "Professional skills & competencies validated",
-            value: 12,
-            Icon: Award,
+            label: "B.ENG GPA (OUT OF 4.00)",
+            subtitle: "Electrical Engineering — Univ. Mercu Buana",
+            value: 3.5,
+            decimals: 2,
+            suffix: "",
+            Icon: GraduationCap,
             accent: "text-orange-400",
             borderHover: "hover:border-orange-400/70",
           },
           {
-            label: "YEARS OF EXPERIENCE",
-            subtitle: "Continuous learning & team collaboration",
-            value: 3,
-            Icon: Clock,
+            label: "COUNTRIES FIELD SUPPORT",
+            subtitle: "Commissioning across Indonesia & Malaysia",
+            value: 2,
+            decimals: 0,
+            suffix: "",
+            Icon: Globe2,
             accent: "text-emerald-400",
             borderHover: "hover:border-emerald-400/70",
           },
@@ -257,7 +268,11 @@ export default function SkillsStatsSection() {
                   <StatIcon className={`w-5 h-5 ${stat.accent}`} />
                 </div>
                 <span className="text-3xl sm:text-4xl font-black text-white">
-                  <AnimatedCounter target={stat.value} />
+                  <AnimatedCounter
+                    target={stat.value}
+                    decimals={stat.decimals}
+                    suffix={stat.suffix}
+                  />
                 </span>
               </div>
 

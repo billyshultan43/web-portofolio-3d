@@ -10,9 +10,9 @@ export default function LiveFooter() {
   const [visitors, setVisitors] = useState(1248);
 
   useEffect(() => {
-    const storedCount = localStorage.getItem("duo_visitor_count");
+    const storedCount = localStorage.getItem("billy_visitor_count");
     const nextCount = storedCount ? parseInt(storedCount, 10) + 1 : 1249;
-    localStorage.setItem("duo_visitor_count", nextCount.toString());
+    localStorage.setItem("billy_visitor_count", nextCount.toString());
     setVisitors(nextCount);
 
     const updateClock = () => {
@@ -47,26 +47,20 @@ export default function LiveFooter() {
   return (
     <footer className="border-t border-blue-900/50 bg-[#040916]/90 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-6">
-        {/* Identitas Tim */}
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-slate-100/95 border border-sky-400/50 shadow-[0_0_12px_rgba(56,189,248,0.2)] overflow-hidden flex items-center justify-center shrink-0">
-            <img
-              src="/logo.png"
-              alt="H&B TechLabs Logo"
-              className="w-8 h-full object-contain scale-150"
-            />
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-orange-500 flex items-center justify-center font-black text-slate-950 text-xs shadow-md">
+            BS
           </div>
           <div>
             <div className="text-sm font-extrabold text-white">
-              H&amp;B TECHLABS
+              BILLY SHULTAN AL HADIY
             </div>
             <div className="text-xs text-slate-400">
-              © {year} Built by 2-Person Engineering Team.
+              © {year} Electrical, Instrumentation &amp; IoT Engineer.
             </div>
           </div>
         </div>
 
-        {/* Status Real-Time: Visitor, Sapaan Waktu & Jam Berdetik */}
         <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-mono">
           <div className="px-3.5 py-2 rounded-xl bg-[#091229] border border-blue-900/60 flex items-center gap-2 text-slate-300">
             <Users className="w-3.5 h-3.5 text-sky-400" />

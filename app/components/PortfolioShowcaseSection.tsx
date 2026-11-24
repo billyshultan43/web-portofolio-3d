@@ -6,26 +6,25 @@ import {
   FolderGit2,
   Award,
   Layers,
-  ExternalLink,
   ArrowRight,
   X,
   CheckCircle2,
   Code2,
   Terminal,
   Database,
-  Globe,
   Cpu,
   Smartphone,
   ShieldCheck,
-  Sparkles,
+  Gauge,
+  Box,
 } from "lucide-react";
-import { GithubIcon } from "./SocialIcons";
 
 type TabType = "projects" | "certificates" | "techstack";
 
 interface ProjectItem {
   id: string;
   title: string;
+  year: string;
   category: string;
   accent: string;
   gradient: string;
@@ -33,12 +32,7 @@ interface ProjectItem {
   fullDesc: string;
   tech: string[];
   features: string[];
-  teamSplit: {
-    dev1: string;
-    dev2: string;
-  };
-  liveUrl: string;
-  repoUrl: string;
+  outcome: string;
 }
 
 interface CertificateItem {
@@ -46,163 +40,145 @@ interface CertificateItem {
   title: string;
   issuer: string;
   year: string;
-  holder: string;
-  credentialId: string;
+  badge: string;
   accent: string;
   skills: string[];
 }
 
 const projectsData: ProjectItem[] = [
   {
-    id: "proj-1",
-    title: "Nusantara League Portal",
-    category: "Full Stack Web App",
-    accent: "#38bdf8",
-    gradient: "from-sky-500/25 via-blue-600/15 to-slate-900",
-    shortDesc:
-      "Platform manajemen liga & kompetisi olahraga lengkap dengan klasemen otomatis, jadwal pertandingan, dan statistik pemain real-time.",
-    fullDesc:
-      "Sistem manajemen kompetisi berbasis web yang dirancang untuk operator liga dan manajer tim. Mendukung perhitungan poin klasemen otomatis, bursa transfer pemain, serta panel admin terpadu.",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
-    features: [
-      "Klasemen otomatis & perhitungan selisih gol real-time",
-      "Dashboard khusus Admin Liga & Manajer Tim",
-      "Statistik Top Skor, Kartu Kuning/Merah, & Jadwal Match",
-    ],
-    teamSplit: {
-      dev1: "UI/UX Design, Dashboard Interaktif & Frontend Next.js",
-      dev2: "Skema Database Supabase, Auth Role & Logika Klasemen",
-    },
-    liveUrl: "https://example.com",
-    repoUrl: "https://github.com",
-  },
-  {
-    id: "proj-2",
-    title: "Smart IoT Monitoring Dashboard",
-    category: "IoT & Telemetry System",
+    id: "proj-dimsio",
+    title: "Dimsio Web-Based Point-of-Sale with AI Assistant",
+    year: "2026",
+    category: "Full Stack Web & AI",
     accent: "#f97316",
     gradient: "from-orange-500/25 via-amber-600/15 to-slate-900",
     shortDesc:
-      "Dashboard pemantauan sensor kualitas lingkungan & energi surya secara live dengan grafik telemetri dan peringatan otomatis.",
+      "Aplikasi kasir (POS) berbasis web yang dilengkapi AI Assistant untuk mendukung operasional bisnis, manajemen menu, transaksi, dan pencatatan pengeluaran.",
     fullDesc:
-      "Aplikasi web untuk memantau data sensor lapangan secara langsung (real-time telemetry), dilengkapi indikator kesehatan perangkat, riwayat log harian, serta notifikasi ambang batas.",
-    tech: ["React", "Node.js", "MQTT / REST API", "Tailwind CSS"],
+      "Dirancang dan dikembangkan secara penuh untuk membantu operasional usaha kuliner/ritel. Mengintegrasikan asisten AI interaktif guna menjawab informasi operasional serta mengelola transaksi penjualan, menu, dan pengeluaran dalam database terstruktur.",
+    tech: ["Laravel", "MySQL", "HTML", "CSS", "JavaScript", "AI Assistant"],
     features: [
-      "Visualisasi grafik sensor live setiap detik",
-      "Sistem peringatan dini saat parameter melewati batas",
-      "Ekspor laporan data harian & bulanan otomatis",
+      "Manajemen katalog menu, harga, dan transaksi penjualan cepat",
+      "Pencatatan pengeluaran operasional (expense recording) & rekap data",
+      "Integrasi AI Assistant untuk membantu informasi & tugas operasional pengguna",
+      "Arsitektur database relasional MySQL yang terstruktur dan efisien",
     ],
-    teamSplit: {
-      dev1: "Visualisasi Grafik Real-Time & Responsive Control Panel",
-      dev2: "Integrasi Sensor IoT, API Gateway & Penyimpanan Log",
-    },
-    liveUrl: "https://example.com",
-    repoUrl: "https://github.com",
+    outcome: "Deployed & digunakan untuk mendukung operasional bisnis harian.",
   },
   {
-    id: "proj-3",
-    title: "POS & Inventory Cloud System",
-    category: "SaaS Business App",
+    id: "proj-emission",
+    title: "IoT Vehicle Exhaust Emission Monitoring (Fuzzy Mamdani)",
+    year: "2024",
+    category: "IoT & Embedded AI",
+    accent: "#38bdf8",
+    gradient: "from-sky-500/25 via-blue-600/15 to-slate-900",
+    shortDesc:
+      "Sistem portabel berbasis ESP32 untuk memantau emisi gas buang CO dan HC kendaraan secara real-time menggunakan metode Fuzzy Mamdani dan aplikasi Blynk.",
+    fullDesc:
+      "Sistem pemantauan emisi gas buang kendaraan berbasis IoT menggunakan mikrokontroler Wemos D1 R32 (ESP32) dengan sensor gas MQ-7 dan MQ-2. Menerapkan inferensi Fuzzy Mamdani untuk mengklasifikasikan tingkat emisi dan indeks kualitas udara (AQI) secara real-time ke smartphone.",
+    tech: ["ESP32 (Wemos D1 R32)", "MQ-7 & MQ-2", "Fuzzy Mamdani", "MATLAB", "Blynk IoT"],
+    features: [
+      "Akuisisi konsentrasi gas Karbon Monoksida (CO) & Hidrokarbon (HC) secara live",
+      "Klasifikasi tingkat emisi & generasi Air Quality Index (AQI) via logika Fuzzy Mamdani",
+      "Monitoring nirkabel real-time melalui platform Blynk IoT di smartphone",
+      "Kalibrasi & validasi akurasi terhadap commercial emission analyzer pada berbagai sepeda motor",
+    ],
+    outcome: "Tugas Akhir Sarjana Teknik Elektro — Tervalidasi dengan Gas Analyzer standar.",
+  },
+  {
+    id: "proj-particulate",
+    title: "Ambient Environmental Particulate Monitoring System",
+    year: "2023–2024",
+    category: "Environmental Instrumentation",
     accent: "#34d399",
     gradient: "from-emerald-500/25 via-teal-600/15 to-slate-900",
     shortDesc:
-      "Aplikasi kasir modern (Point of Sale) dengan manajemen stok bahan baku, laporan laba rugi otomatis, dan multi-cabang.",
+      "Sistem pemantauan partikulat udara ambien berbasis Arduino dan sensor lingkungan untuk pengukuran kualitas udara secara real-time.",
     fullDesc:
-      "Solusi kasir dan pembukuan digital untuk bisnis F&B dan ritel. Memudahkan pencatatan transaksi cepat, pemantauan stok menipis, hingga rekap arus kas harian.",
-    tech: ["Next.js", "Laravel API", "PostgreSQL", "Tailwind CSS"],
+      "Merancang dan membangun perangkat keras embedded berbasis Arduino IDE yang terintegrasi dengan sensor partikulat lingkungan untuk mengumpulkan dan memantau konsentrasi debu/partikulat udara ambien secara real-time.",
+    tech: ["Arduino IDE", "Particulate Sensors", "Embedded Systems", "IoT"],
     features: [
-      "Transaksi kasir cepat dengan cetak struk instan",
-      "Pemotongan stok otomatis berdasarkan resep/produk",
-      "Laporan omzet, HPP, dan laba bersih harian",
+      "Integrasi sensor partikulat dengan mikrokontroler untuk pembacaan data kontinu",
+      "Kalibrasi pembacaan sensor untuk akurasi pengukuran kualitas udara ambien",
+      "Desain perangkat ringkas untuk kebutuhan pemantauan lingkungan",
     ],
-    teamSplit: {
-      dev1: "Antarmuka Kasir Cepat & Tampilan Laporan Analitik",
-      dev2: "Backend Transaksi, Manajemen Stok & Keamanan Multi-User",
-    },
-    liveUrl: "https://example.com",
-    repoUrl: "https://github.com",
+    outcome: "Peraih Bronze Award di Mercu Buana Innovation Week 2024 & Dipresentasikan di PASTEL 2023.",
   },
   {
-    id: "proj-4",
-    title: "Interactive 3D Product Showcase",
-    category: "3D Web Experience",
+    id: "proj-wqms-hvas",
+    title: "End-to-End Water Quality & HVAS Monitoring Systems",
+    year: "2023–Present",
+    category: "Industrial IoT & Telemetry",
     accent: "#a78bfa",
     gradient: "from-violet-500/25 via-indigo-600/15 to-slate-900",
     shortDesc:
-      "Katalog produk interaktif berbasis WebGL 3D yang memungkinkan pengunjung memutar, memperbesar, dan kustomisasi warna produk.",
+      "Pengembangan sistem pemantauan kualitas air (WQMS) dan digitalisasi High Volume Air Sampler (HVAS TSP, PM10, PM2.5) dari hardware hingga web dashboard.",
     fullDesc:
-      "Website showcase berbasis Three.js dan React Three Fiber untuk mempresentasikan detail komponen teknis secara interaktif langsung di browser tanpa aplikasi tambahan.",
-    tech: ["React Three Fiber", "Three.js", "Framer Motion", "Next.js"],
+      "Mengembangkan solusi instrumentasi lingkungan menyeluruh di PT Maju Selaras Instrumindo, mencakup desain sistem kelistrikan, mekanikal, fondasi instalasi, mikrokontroler, database, hingga dashboard pemantauan berbasis web.",
+    tech: ["Microcontrollers", "Industrial Sensors", "Web Dashboard", "Database", "USEPA Standards"],
     features: [
-      "Rotasi & zoom 360 derajat mulus di desktop maupun HP",
-      "Penggantian warna & material objek secara real-time",
-      "Animasi transisi kamera sinematik antar bagian produk",
+      "Digitalisasi HVAS untuk pengukuran partikulat TSP, PM10, dan PM2.5",
+      "Integrasi end-to-end sensor WQMS ke database dan web monitoring dashboard",
+      "Pengujian QC & kalibrasi internal sebelum kalibrasi laboratorium terakreditasi KAN",
+      "Commissioning lapangan di berbagai lokasi di Indonesia dan Malaysia",
     ],
-    teamSplit: {
-      dev1: "Lighting 3D, Shader Material & Animasi Kamera Interaktif",
-      dev2: "Optimasi Aset WebGL, State Management & Deployment",
-    },
-    liveUrl: "https://example.com",
-    repoUrl: "https://github.com",
+    outcome: "Terpasang aktif di klien industri & instansi di Indonesia maupun Malaysia.",
   },
 ];
 
 const certificatesData: CertificateItem[] = [
   {
-    id: "cert-1",
-    title: "Full-Stack Web Engineering Specialization",
-    issuer: "Dicoding & Industry Tech Partner",
+    id: "cert-bnsp",
+    title: "BNSP Competency Certification — Electrical Engineering (Level 6 Industrial Automation)",
+    issuer: "Badan Nasional Sertifikasi Profesi (BNSP) / LSP Universitas Mercu Buana",
+    year: "2024",
+    badge: "NATIONAL CERTIFICATION",
+    accent: "border-orange-500/50 hover:border-orange-400",
+    skills: ["Industrial Automation", "Electrical Engineering", "KKNI Level 6"],
+  },
+  {
+    id: "cert-isokinetic",
+    title: "Fundamentals and Applications of Isokinetic Sampling Methods",
+    issuer: "PT Maju Selaras Instrumindo",
     year: "2026",
-    holder: "DEV // 01 & DEV // 02",
-    credentialId: "DCL-FS-2026-8841",
-    accent: "border-sky-500/40 hover:border-sky-400",
-    skills: ["Next.js", "REST API", "System Architecture"],
+    badge: "TECHNICAL TRAINING",
+    accent: "border-sky-500/50 hover:border-sky-400",
+    skills: ["USEPA Method 5, 17, 26, 29", "Isokinetic Stack Sampling", "Emission Testing"],
   },
   {
-    id: "cert-2",
-    title: "Frontend Interactive & Modern UI/UX Design",
-    issuer: "Meta Frontend Developer Certificate",
-    year: "2025",
-    holder: "DEV // 01 (Frontend Lead)",
-    credentialId: "META-FE-99204",
-    accent: "border-cyan-500/40 hover:border-cyan-400",
-    skills: ["React", "TypeScript", "Design Systems"],
+    id: "cert-bronze",
+    title: "Bronze Award — Mercu Buana Innovation Week 2024",
+    issuer: "Universitas Mercu Buana",
+    year: "2024",
+    badge: "INNOVATION AWARD",
+    accent: "border-amber-500/50 hover:border-amber-400",
+    skills: ["Ambient Particulate System", "IoT Innovation", "Hardware Prototyping"],
   },
   {
-    id: "cert-3",
-    title: "Backend Cloud, Database & API Security",
-    issuer: "AWS & Cloud Foundation",
-    year: "2025",
-    holder: "DEV // 02 (Backend Lead)",
-    credentialId: "AWS-BE-77312",
-    accent: "border-orange-500/40 hover:border-orange-400",
-    skills: ["Node.js", "PostgreSQL", "Cloud Deployment"],
-  },
-  {
-    id: "cert-4",
-    title: "3D Web Graphics & Motion Programming",
-    issuer: "Creative Coding Academy",
-    year: "2026",
-    holder: "TEAM CERTIFICATION",
-    credentialId: "CCA-3D-44109",
-    accent: "border-emerald-500/40 hover:border-emerald-400",
-    skills: ["Three.js", "Framer Motion", "WebGL"],
+    id: "cert-pastel",
+    title: "Presenter at PASTEL 2023 & PKM-KC 2022 Participant",
+    issuer: "Electrical Engineering Application & Systems Design Exhibition / Kemdikbud",
+    year: "2022–2023",
+    badge: "EXHIBITION & RESEARCH",
+    accent: "border-emerald-500/50 hover:border-emerald-400",
+    skills: ["System Design", "Karsa Cipta", "Environmental Instrumentation"],
   },
 ];
 
 const techStackData = [
-  { name: "React.js", role: "UI Library", color: "text-sky-400", Icon: Code2 },
-  { name: "Next.js", role: "Fullstack Framework", color: "text-white", Icon: Globe },
-  { name: "TypeScript", role: "Type-Safe Code", color: "text-blue-400", Icon: Terminal },
-  { name: "Tailwind CSS", role: "Modern Styling", color: "text-cyan-400", Icon: Layers },
-  { name: "Three.js / R3F", role: "3D WebGL Engine", color: "text-purple-400", Icon: Cpu },
-  { name: "Framer Motion", role: "UI Animations", color: "text-pink-400", Icon: Sparkles },
-  { name: "Node.js", role: "Backend Runtime", color: "text-emerald-400", Icon: Terminal },
-  { name: "Laravel", role: "PHP Framework", color: "text-orange-500", Icon: ShieldCheck },
-  { name: "Supabase", role: "Realtime Database", color: "text-emerald-300", Icon: Database },
-  { name: "PostgreSQL", role: "Relational DB", color: "text-sky-300", Icon: Database },
-  { name: "Flutter", role: "Mobile Cross-Platform", color: "text-cyan-300", Icon: Smartphone },
-  { name: "Vercel & Git", role: "CI/CD Cloud Deploy", color: "text-amber-400", Icon: FolderGit2 },
+  { name: "Arduino IDE", role: "Embedded Firmware", color: "text-cyan-400", Icon: Cpu },
+  { name: "ESP32 / IoT", role: "Wireless Telemetry", color: "text-sky-400", Icon: Gauge },
+  { name: "Laravel", role: "Web Framework", color: "text-orange-500", Icon: Code2 },
+  { name: "MySQL", role: "Relational Database", color: "text-blue-400", Icon: Database },
+  { name: "Supabase", role: "Cloud Backend & DB", color: "text-emerald-400", Icon: Database },
+  { name: "Flutter", role: "Mobile App Dev", color: "text-sky-300", Icon: Smartphone },
+  { name: "MATLAB", role: "Fuzzy & Simulation", color: "text-amber-400", Icon: Terminal },
+  { name: "SketchUp", role: "3D Mechanical Design", color: "text-rose-400", Icon: Box },
+  { name: "USEPA Methods", role: "M5, M17, M26, M29", color: "text-emerald-300", Icon: ShieldCheck },
+  { name: "HTML / CSS / JS", role: "Frontend Web", color: "text-yellow-300", Icon: Code2 },
+  { name: "VS Code", role: "Code Editor", color: "text-indigo-400", Icon: Terminal },
+  { name: "Internal Calibration", role: "Pre-KAN Testing", color: "text-orange-300", Icon: Gauge },
 ];
 
 export default function PortfolioShowcaseSection() {
@@ -211,13 +187,13 @@ export default function PortfolioShowcaseSection() {
 
   const tabs: { id: TabType; label: string; Icon: React.ElementType }[] = [
     { id: "projects", label: "Projects", Icon: FolderGit2 },
-    { id: "certificates", label: "Certificates", Icon: Award },
-    { id: "techstack", label: "Tech Stack", Icon: Layers },
+    { id: "certificates", label: "Certifications & Awards", Icon: Award },
+    { id: "techstack", label: "Skills & Tools", Icon: Layers },
   ];
 
   return (
     <section id="project" className="max-w-7xl mx-auto px-6 py-20">
-      {/* Header Judul Section */}
+      {/* Header Section */}
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -229,13 +205,12 @@ export default function PortfolioShowcaseSection() {
           PORTFOLIO <span className="text-orange-500">SHOWCASE</span>
         </h2>
         <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-          Explore our journey through collaborative projects, verified
-          certifications, and technical expertise. Each section represents a
-          milestone in our engineering path.
+          Kumpulan karya rekayasa instrumentasi lingkungan, sistem IoT berbasis
+          mikrokontroler, aplikasi web full-stack, serta sertifikasi kompetensi.
         </p>
       </motion.div>
 
-      {/* Bar Navigasi 3 Tab dengan Indikator Geser Mulus */}
+      {/* Bar Navigasi 3 Tab */}
       <div className="mt-10 max-w-3xl mx-auto p-1.5 rounded-2xl bg-[#081024]/95 border border-blue-900/60 grid grid-cols-3 gap-1.5 shadow-xl">
         {tabs.map((tab) => {
           const IconComponent = tab.Icon;
@@ -244,7 +219,7 @@ export default function PortfolioShowcaseSection() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`relative py-3.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-2 transition-colors cursor-pointer ${
+              className={`relative py-3.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-2 transition-colors cursor-pointer ${
                 isActive ? "text-white" : "text-slate-400 hover:text-slate-200"
               }`}
             >
@@ -260,16 +235,16 @@ export default function PortfolioShowcaseSection() {
                   isActive ? "text-orange-400" : "text-slate-400"
                 }`}
               />
-              <span className="relative z-10">{tab.label}</span>
+              <span className="relative z-10 text-center">{tab.label}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Konten Tab Dinamis */}
+      {/* Konten Tab */}
       <div className="mt-12">
         <AnimatePresence mode="wait">
-          {/* TAB 1: PROJECTS (Tanpa Foto - Menggunakan Blueprint UI Preview) */}
+          {/* TAB 1: PROJECTS */}
           {activeTab === "projects" && (
             <motion.div
               key="projects-tab"
@@ -289,11 +264,10 @@ export default function PortfolioShowcaseSection() {
                   className="group rounded-2xl bg-[#091229]/90 border border-blue-900/60 hover:border-orange-500/60 overflow-hidden flex flex-col justify-between transition-all shadow-lg"
                 >
                   <div>
-                    {/* Header Visual Blueprint Sistem (Tanpa Foto) */}
+                    {/* Header Visual Blueprint */}
                     <div
-                      className={`relative h-44 bg-gradient-to-br ${project.gradient} border-b border-blue-900/50 p-5 flex flex-col justify-between overflow-hidden`}
+                      className={`relative h-40 bg-gradient-to-br ${project.gradient} border-b border-blue-900/50 p-5 flex flex-col justify-between overflow-hidden`}
                     >
-                      {/* Pola Grid Halus di Dalam Kartu */}
                       <div
                         className="absolute inset-0 opacity-25"
                         style={{
@@ -303,30 +277,22 @@ export default function PortfolioShowcaseSection() {
                         }}
                       />
 
-                      {/* Bar Atas Window Mockup */}
                       <div className="relative z-10 flex items-center justify-between">
-                        <div className="flex items-center gap-1.5">
-                          <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
-                        </div>
                         <span className="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-slate-950/75 border border-white/10 text-slate-200">
                           {project.category}
                         </span>
+                        <span className="px-2.5 py-0.5 rounded text-xs font-mono font-bold text-orange-300 bg-slate-950/70">
+                          {project.year}
+                        </span>
                       </div>
 
-                      {/* Elemen Wireframe Abstrak Futuristik */}
                       <div className="relative z-10 flex items-end justify-between gap-4">
                         <div className="space-y-2 flex-1">
-                          <div className="h-2.5 w-24 rounded bg-white/30" />
-                          <div className="h-2 w-40 rounded bg-white/15" />
-                          <div className="flex gap-2 pt-1">
-                            <div className="h-6 w-16 rounded-md bg-white/10 border border-white/15" />
-                            <div className="h-6 w-20 rounded-md bg-white/10 border border-white/15" />
-                          </div>
+                          <div className="h-2 w-28 rounded bg-white/30" />
+                          <div className="h-2 w-44 rounded bg-white/15" />
                         </div>
                         <div
-                          className="w-12 h-12 rounded-xl bg-slate-950/80 border border-white/15 flex items-center justify-center font-mono text-xs font-black"
+                          className="w-11 h-11 rounded-xl bg-slate-950/80 border border-white/15 flex items-center justify-center font-mono text-xs font-black"
                           style={{ color: project.accent }}
                         >
                           0{idx + 1}
@@ -334,16 +300,15 @@ export default function PortfolioShowcaseSection() {
                       </div>
                     </div>
 
-                    {/* Isi Kartu Proyek */}
+                    {/* Isi Kartu */}
                     <div className="p-6">
-                      <h3 className="text-xl font-extrabold text-white group-hover:text-orange-400 transition">
+                      <h3 className="text-lg sm:text-xl font-extrabold text-white group-hover:text-orange-400 transition">
                         {project.title}
                       </h3>
                       <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
                         {project.shortDesc}
                       </p>
 
-                      {/* Badge Tech */}
                       <div className="mt-4 flex flex-wrap gap-2">
                         {project.tech.map((t) => (
                           <span
@@ -357,21 +322,15 @@ export default function PortfolioShowcaseSection() {
                     </div>
                   </div>
 
-                  {/* Tombol Aksi Bawah */}
-                  <div className="px-6 py-4 bg-[#070e20] border-t border-slate-800/80 flex items-center justify-between">
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-400 hover:text-sky-300 transition"
-                    >
-                      <span>Live Demo</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
+                  {/* Footer Kartu */}
+                  <div className="px-6 py-4 bg-[#070e20] border-t border-slate-800/80 flex items-center justify-between gap-3">
+                    <span className="text-[11px] font-mono text-emerald-400 truncate">
+                      ✓ {project.outcome}
+                    </span>
 
                     <button
                       onClick={() => setSelectedProject(project)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-orange-500 text-xs font-semibold text-white transition cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-orange-500 text-xs font-semibold text-white transition cursor-pointer shrink-0"
                     >
                       <span>Details</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -382,7 +341,7 @@ export default function PortfolioShowcaseSection() {
             </motion.div>
           )}
 
-          {/* TAB 2: CERTIFICATES (Kartu Kredensial Digital Tanpa Foto) */}
+          {/* TAB 2: CERTIFICATIONS & AWARDS */}
           {activeTab === "certificates" && (
             <motion.div
               key="certificates-tab"
@@ -404,7 +363,7 @@ export default function PortfolioShowcaseSection() {
                   <div>
                     <div className="flex items-center justify-between gap-4">
                       <span className="px-3 py-1 rounded-full text-[11px] font-mono bg-slate-900 border border-slate-700 text-orange-400">
-                        {cert.holder}
+                        {cert.badge}
                       </span>
                       <span className="text-xs font-mono text-slate-400">
                         {cert.year}
@@ -416,37 +375,33 @@ export default function PortfolioShowcaseSection() {
                         <Award className="w-6 h-6" />
                       </div>
                       <div>
-                        <h3 className="text-lg font-extrabold text-white leading-snug">
+                        <h3 className="text-base sm:text-lg font-extrabold text-white leading-snug">
                           {cert.title}
                         </h3>
                         <p className="text-xs sm:text-sm text-slate-400 mt-1">
-                          Issued by <span className="text-slate-200">{cert.issuer}</span>
+                          Issued by{" "}
+                          <span className="text-slate-200">{cert.issuer}</span>
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap gap-1.5">
-                      {cert.skills.map((s) => (
-                        <span
-                          key={s}
-                          className="px-2.5 py-0.5 rounded text-[11px] bg-slate-900 text-sky-300 border border-blue-900/50"
-                        >
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-                    <span className="text-[11px] font-mono text-slate-400">
-                      ID: {cert.credentialId}
-                    </span>
+                  <div className="mt-6 pt-4 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+                    {cert.skills.map((s) => (
+                      <span
+                        key={s}
+                        className="px-2.5 py-0.5 rounded text-[11px] bg-slate-900 text-sky-300 border border-blue-900/50"
+                      >
+                        {s}
+                      </span>
+                    ))}
                   </div>
                 </motion.div>
               ))}
             </motion.div>
           )}
 
-          {/* TAB 3: TECH STACK (Grid Ikon Interaktif) */}
+          {/* TAB 3: SKILLS & TOOLS */}
           {activeTab === "techstack" && (
             <motion.div
               key="techstack-tab"
@@ -482,7 +437,7 @@ export default function PortfolioShowcaseSection() {
         </AnimatePresence>
       </div>
 
-      {/* MODAL DETAIL PROYEK SAAT TOMBOL "DETAILS" DIKLIK */}
+      {/* MODAL DETAIL PROYEK */}
       <AnimatePresence>
         {selectedProject && (
           <motion.div
@@ -502,9 +457,9 @@ export default function PortfolioShowcaseSection() {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <span className="text-xs font-mono text-orange-400 uppercase tracking-wider">
-                    {selectedProject.category}
+                    {selectedProject.category} • {selectedProject.year}
                   </span>
-                  <h3 className="text-2xl sm:text-3xl font-black text-white mt-1">
+                  <h3 className="text-xl sm:text-2xl font-black text-white mt-1">
                     {selectedProject.title}
                   </h3>
                 </div>
@@ -520,64 +475,44 @@ export default function PortfolioShowcaseSection() {
                 {selectedProject.fullDesc}
               </p>
 
-              {/* Pembagian Kerja Tim 2 Orang */}
-              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div className="p-4 rounded-xl bg-sky-950/35 border border-sky-500/30">
-                  <div className="text-[11px] font-mono font-bold text-sky-400">
-                    DEV // 01 CONTRIBUTION
-                  </div>
-                  <p className="text-xs text-slate-200 mt-1">
-                    {selectedProject.teamSplit.dev1}
-                  </p>
+              {/* Highlight Hasil */}
+              <div className="mt-5 p-4 rounded-xl bg-emerald-950/35 border border-emerald-500/30">
+                <div className="text-[11px] font-mono font-bold text-emerald-400 uppercase">
+                  Impact &amp; Validation
                 </div>
-                <div className="p-4 rounded-xl bg-orange-950/30 border border-orange-500/30">
-                  <div className="text-[11px] font-mono font-bold text-orange-400">
-                    DEV // 02 CONTRIBUTION
-                  </div>
-                  <p className="text-xs text-slate-200 mt-1">
-                    {selectedProject.teamSplit.dev2}
-                  </p>
-                </div>
+                <p className="text-xs sm:text-sm text-slate-200 mt-1">
+                  {selectedProject.outcome}
+                </p>
               </div>
 
-              {/* Fitur Utama */}
+              {/* Fitur & Implementasi Teknis */}
               <div className="mt-6">
                 <div className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">
-                  Key Features
+                  Technical Implementation &amp; Features
                 </div>
-                <ul className="space-y-2">
+                <ul className="space-y-2.5">
                   {selectedProject.features.map((feat) => (
                     <li
                       key={feat}
                       className="flex items-start gap-2.5 text-sm text-slate-200"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {/* Tombol Footer Modal */}
-              <div className="mt-8 pt-5 border-t border-slate-800 flex flex-wrap items-center justify-end gap-3">
-                <a
-                  href={selectedProject.repoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-white hover:border-sky-400 transition"
-                >
-                  <GithubIcon className="w-4 h-4" />
-                  <span>Source Code</span>
-                </a>
-                <a
-                  href={selectedProject.liveUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 text-xs font-bold text-slate-950 hover:opacity-95 transition"
-                >
-                  <span>Visit Live App</span>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
+              {/* Tech Tags */}
+              <div className="mt-6 pt-5 border-t border-slate-800 flex flex-wrap gap-2">
+                {selectedProject.tech.map((t) => (
+                  <span
+                    key={t}
+                    className="px-3 py-1 rounded-lg text-xs font-mono bg-[#060d1f] border border-blue-900/70 text-sky-300"
+                  >
+                    {t}
+                  </span>
+                ))}
               </div>
             </motion.div>
           </motion.div>

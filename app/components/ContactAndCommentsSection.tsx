@@ -10,13 +10,10 @@ import {
   Mail,
   Sparkles,
   ExternalLink,
+  MapPin,
+  Phone,
 } from "lucide-react";
-import {
-  GithubIcon,
-  LinkedinIcon,
-  WhatsappIcon,
-  InstagramIcon,
-} from "./SocialIcons";
+import { LinkedinIcon, WhatsappIcon, GithubIcon } from "./SocialIcons";
 
 interface CommentItem {
   id: string;
@@ -30,28 +27,20 @@ interface CommentItem {
 const initialComments: CommentItem[] = [
   {
     id: "pin-1",
-    name: "H&B Techlabs (Admin)",
+    name: "Billy Shultan Al Hadiy",
     message:
-      "Halo! Terima kasih sudah mampir ke portofolio tim kami. Silakan tinggalkan jejak, masukan, atau ajakan kolaborasi proyek di kolom ini!",
+      "Halo! Selamat datang di portofolio pribadi saya. Silakan tinggalkan pesan, masukan, atau diskusi terkait peluang kerja maupun proyek IoT, instrumentasi, dan web development!",
     time: "Pinned",
     pinned: true,
     avatarBg: "from-orange-500 to-amber-600",
   },
   {
     id: "c-2",
-    name: "Raka Pratama",
+    name: "Rekan Teknik Elektro UMB",
     message:
-      "Keren banget animasi 3D dan diagram skill-nya! Konsep tim 2 orang Frontend + Backend-nya kelihatan solid.",
-    time: "2 jam lalu",
+      "Mantap Bil! Portofolio dari proyek emisi Fuzzy Mamdani sampai instrumentasi USEPA-nya lengkap banget.",
+    time: "Baru-baru ini",
     avatarBg: "from-sky-500 to-blue-600",
-  },
-  {
-    id: "c-3",
-    name: "Nadia Putri",
-    message:
-      "Tampilannya smooth banget pas di-scroll. Sukses terus buat project-project web berikutnya!",
-    time: "Kemarin",
-    avatarBg: "from-emerald-500 to-teal-600",
   },
 ];
 
@@ -63,19 +52,17 @@ const avatarColors = [
 ];
 
 export default function ContactAndCommentsSection() {
-  // State Form Kontak
   const [contactName, setContactName] = useState("");
   const [contactEmail, setContactEmail] = useState("");
   const [contactMessage, setContactMessage] = useState("");
   const [contactSent, setContactSent] = useState(false);
 
-  // State Kolom Komentar
   const [comments, setComments] = useState<CommentItem[]>(initialComments);
   const [commentName, setCommentName] = useState("");
   const [commentText, setCommentText] = useState("");
 
   useEffect(() => {
-    const saved = localStorage.getItem("duo_portfolio_comments");
+    const saved = localStorage.getItem("billy_portfolio_comments");
     if (saved) {
       try {
         setComments(JSON.parse(saved));
@@ -117,7 +104,7 @@ export default function ContactAndCommentsSection() {
     const updated = [...pinnedList, newComment, ...regularList];
 
     setComments(updated);
-    localStorage.setItem("duo_portfolio_comments", JSON.stringify(updated));
+    localStorage.setItem("billy_portfolio_comments", JSON.stringify(updated));
     setCommentName("");
     setCommentText("");
   };
@@ -125,37 +112,36 @@ export default function ContactAndCommentsSection() {
   const socialLinks = [
     {
       name: "LinkedIn",
-      handle: "Let's Connect",
-      href: "https://linkedin.com",
+      handle: "in/billyshultan",
+      href: "https://www.linkedin.com/in/billyshultan",
       Icon: LinkedinIcon,
       style: "hover:border-sky-400/70 hover:bg-sky-500/10 text-sky-400",
     },
     {
-      name: "Instagram",
-      handle: "@H&B Techlabs",
-      href: "https://instagram.com",
-      Icon: InstagramIcon,
-      style: "hover:border-pink-400/70 hover:bg-pink-500/10 text-pink-400",
+      name: "WhatsApp",
+      handle: "+62 857-1161-6091",
+      href: "https://wa.me/6285711616091",
+      Icon: WhatsappIcon,
+      style: "hover:border-emerald-400/70 hover:bg-emerald-500/10 text-emerald-400",
+    },
+    {
+      name: "Email Direct",
+      handle: "billyshultan00@email.com",
+      href: "mailto:billyshultan00@email.com",
+      Icon: Mail,
+      style: "hover:border-orange-400/70 hover:bg-orange-500/10 text-orange-400",
     },
     {
       name: "GitHub",
-      handle: "Explore Repos",
+      handle: "Explore Code",
       href: "https://github.com",
       Icon: GithubIcon,
       style: "hover:border-slate-400/70 hover:bg-slate-500/10 text-slate-200",
-    },
-    {
-      name: "WhatsApp",
-      handle: "Fast Response",
-      href: "https://wa.me/6281234567890",
-      Icon: WhatsappIcon,
-      style: "hover:border-emerald-400/70 hover:bg-emerald-500/10 text-emerald-400",
     },
   ];
 
   return (
     <section id="contact" className="max-w-7xl mx-auto px-6 py-20">
-      {/* Header Section */}
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -165,19 +151,25 @@ export default function ContactAndCommentsSection() {
       >
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-500/10 border border-orange-500/30 text-xs font-mono text-orange-400 mb-3">
           <Sparkles className="w-3.5 h-3.5" />
-          <span>START A COLLABORATION</span>
+          <span>OPEN FOR OPPORTUNITIES &amp; COLLABORATION</span>
         </div>
         <h2 className="text-3xl sm:text-5xl font-black tracking-tight uppercase text-white">
-          CONTACT <span className="text-orange-500">&amp; COMMUNITY</span>
+          CONTACT <span className="text-orange-500">&amp; CONNECT</span>
         </h2>
-        <p className="mt-3 text-sm sm:text-base text-slate-300">
-          Punya ide website, aplikasi web, atau proyek kolaborasi untuk tim
-          kami? Hubungi langsung atau tinggalkan komentar di bawah.
-        </p>
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-slate-300">
+          <span className="inline-flex items-center gap-1.5">
+            <MapPin className="w-4 h-4 text-sky-400" />
+            Jakarta Barat, DKI Jakarta
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Phone className="w-4 h-4 text-emerald-400" />
+            +62 857-1161-6091
+          </span>
+        </div>
       </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* KOLOM KIRI: Form Kontak + Connect With Us */}
+        {/* KOLOM KIRI: Form Kontak + Direct Links */}
         <motion.div
           initial={{ opacity: 0, x: -24 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -185,7 +177,6 @@ export default function ContactAndCommentsSection() {
           transition={{ duration: 0.6 }}
           className="lg:col-span-5 space-y-6"
         >
-          {/* Card Form Get In Touch */}
           <div className="rounded-3xl bg-[#091229]/90 border border-blue-900/60 p-6 sm:p-8 shadow-xl">
             <div className="flex items-center gap-3 mb-2">
               <div className="w-10 h-10 rounded-xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-orange-400">
@@ -196,7 +187,7 @@ export default function ContactAndCommentsSection() {
                   Get In Touch
                 </h3>
                 <p className="text-xs text-slate-400">
-                  Kirim pesan langsung ke tim kami
+                  Kirim pesan langsung ke Billy Shultan
                 </p>
               </div>
             </div>
@@ -208,8 +199,8 @@ export default function ContactAndCommentsSection() {
                   Pesan Berhasil Terkirim!
                 </div>
                 <p className="text-xs text-slate-300">
-                  Terima kasih sudah menghubungi tim kami. Kami akan segera
-                  membalas pesan Anda.
+                  Terima kasih telah menghubungi saya. Saya akan segera membalas
+                  pesan Anda.
                 </p>
               </div>
             ) : (
@@ -223,7 +214,7 @@ export default function ContactAndCommentsSection() {
                     required
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
-                    placeholder="Masukkan nama Anda"
+                    placeholder="Nama Anda / Perusahaan"
                     className="w-full px-4 py-3 rounded-xl bg-[#060d1f] border border-blue-900/70 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-orange-500 transition"
                   />
                 </div>
@@ -244,14 +235,14 @@ export default function ContactAndCommentsSection() {
 
                 <div>
                   <label className="block text-xs font-mono text-slate-300 mb-1.5">
-                    Project Details / Message
+                    Message / Opportunity
                   </label>
                   <textarea
                     rows={3}
                     required
                     value={contactMessage}
                     onChange={(e) => setContactMessage(e.target.value)}
-                    placeholder="Ceritakan kebutuhan website atau aplikasi Anda..."
+                    placeholder="Tuliskan pesan, tawaran kerja, atau diskusi proyek..."
                     className="w-full px-4 py-3 rounded-xl bg-[#060d1f] border border-blue-900/70 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-orange-500 transition resize-none"
                   />
                 </div>
@@ -267,12 +258,12 @@ export default function ContactAndCommentsSection() {
             )}
           </div>
 
-          {/* Card Connect With Us (Social Media Hub) */}
+          {/* Direct Channels */}
           <div className="rounded-3xl bg-[#091229]/90 border border-blue-900/60 p-6">
             <div className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-4">
-              Connect With Us
+              Direct Channels
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {socialLinks.map((soc) => {
                 const IconComp = soc.Icon;
                 return (
@@ -283,18 +274,18 @@ export default function ContactAndCommentsSection() {
                     rel="noreferrer"
                     className={`p-3.5 rounded-xl bg-[#060d1f] border border-blue-900/60 flex items-center justify-between transition-all ${soc.style}`}
                   >
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-2.5 min-w-0">
                       <IconComp className="w-5 h-5 shrink-0" />
-                      <div>
+                      <div className="truncate">
                         <div className="text-xs font-bold text-white">
                           {soc.name}
                         </div>
-                        <div className="text-[10px] text-slate-400">
+                        <div className="text-[10px] text-slate-400 truncate">
                           {soc.handle}
                         </div>
                       </div>
                     </div>
-                    <ExternalLink className="w-3.5 h-3.5 opacity-60" />
+                    <ExternalLink className="w-3.5 h-3.5 opacity-60 shrink-0" />
                   </a>
                 );
               })}
@@ -302,7 +293,7 @@ export default function ContactAndCommentsSection() {
           </div>
         </motion.div>
 
-        {/* KOLOM KANAN: Live Comments Wall (Tanpa Foto - Menggunakan Inisial) */}
+        {/* KOLOM KANAN: Comments Wall */}
         <motion.div
           initial={{ opacity: 0, x: 24 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -317,17 +308,16 @@ export default function ContactAndCommentsSection() {
               </div>
               <div>
                 <h3 className="text-xl font-extrabold text-white">
-                  Comments{" "}
+                  Visitor Guestbook{" "}
                   <span className="text-sky-400">({comments.length})</span>
                 </h3>
                 <p className="text-xs text-slate-400">
-                  Tinggalkan pesan atau apresiasi untuk tim kami
+                  Tinggalkan jejak atau masukan di halaman ini
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Form Tambah Komentar */}
           <form onSubmit={handleCommentSubmit} className="mt-5 space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <input
@@ -358,7 +348,6 @@ export default function ContactAndCommentsSection() {
             </div>
           </form>
 
-          {/* Daftar Komentar */}
           <div className="mt-6 space-y-3.5 max-h-[420px] overflow-y-auto pr-1">
             {comments.map((item) => {
               const initial = item.name.charAt(0).toUpperCase();
@@ -372,7 +361,6 @@ export default function ContactAndCommentsSection() {
                   }`}
                 >
                   <div className="flex items-start gap-3.5">
-                    {/* Avatar Inisial Gradien (Tanpa Foto) */}
                     <div
                       className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.avatarBg} flex items-center justify-center font-black text-white text-sm shrink-0 shadow`}
                     >

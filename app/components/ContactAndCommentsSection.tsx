@@ -34,14 +34,6 @@ const initialComments: CommentItem[] = [
     pinned: true,
     avatarBg: "from-orange-500 to-amber-600",
   },
-  {
-    id: "c-2",
-    name: "Rekan Teknik Elektro UMB",
-    message:
-      "Mantap Bil! Portofolio dari proyek emisi Fuzzy Mamdani sampai instrumentasi USEPA-nya lengkap banget.",
-    time: "Baru-baru ini",
-    avatarBg: "from-sky-500 to-blue-600",
-  },
 ];
 
 const avatarColors = [

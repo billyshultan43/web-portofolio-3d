@@ -105,26 +105,6 @@ const projectsData: ProjectItem[] = [
     ],
     outcome: "Peraih Bronze Award di Mercu Buana Innovation Week 2024 & Dipresentasikan di PASTEL 2023.",
   },
-  {
-    id: "proj-wqms-hvas",
-    title: "End-to-End Water Quality & HVAS Monitoring Systems",
-    year: "2023–Present",
-    category: "Industrial IoT & Telemetry",
-    accent: "#a78bfa",
-    gradient: "from-violet-500/25 via-indigo-600/15 to-slate-900",
-    shortDesc:
-      "Pengembangan sistem pemantauan kualitas air (WQMS) dan digitalisasi High Volume Air Sampler (HVAS TSP, PM10, PM2.5) dari hardware hingga web dashboard.",
-    fullDesc:
-      "Mengembangkan solusi instrumentasi lingkungan menyeluruh di PT Maju Selaras Instrumindo, mencakup desain sistem kelistrikan, mekanikal, fondasi instalasi, mikrokontroler, database, hingga dashboard pemantauan berbasis web.",
-    tech: ["Microcontrollers", "Industrial Sensors", "Web Dashboard", "Database", "USEPA Standards"],
-    features: [
-      "Digitalisasi HVAS untuk pengukuran partikulat TSP, PM10, dan PM2.5",
-      "Integrasi end-to-end sensor WQMS ke database dan web monitoring dashboard",
-      "Pengujian QC & kalibrasi internal sebelum kalibrasi laboratorium terakreditasi KAN",
-      "Commissioning lapangan di berbagai lokasi di Indonesia dan Malaysia",
-    ],
-    outcome: "Terpasang aktif di klien industri & instansi di Indonesia maupun Malaysia.",
-  },
 ];
 
 const certificatesData: CertificateItem[] = [

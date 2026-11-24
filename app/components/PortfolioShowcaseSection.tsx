@@ -48,9 +48,9 @@ interface CertificateItem {
 const projectsData: ProjectItem[] = [
   {
     id: "proj-dimsio",
-    title: "Dimsio Web-Based Point-of-Sale with AI Assistant",
+    title: "Dimsio App-Based Point-of-Sale with AI Assistant",
     year: "2026",
-    category: "Full Stack Web & AI",
+    category: "Application & AI Integration",
     accent: "#f97316",
     gradient: "from-orange-500/25 via-amber-600/15 to-slate-900",
     shortDesc:
@@ -64,7 +64,7 @@ const projectsData: ProjectItem[] = [
       "Integrasi AI Assistant untuk membantu informasi & tugas operasional pengguna",
       "Arsitektur database relasional MySQL yang terstruktur dan efisien",
     ],
-    outcome: "Deployed & digunakan untuk mendukung operasional bisnis harian.",
+    outcome: "Install & digunakan untuk mendukung operasional UMKM.",
   },
   {
     id: "proj-emission",

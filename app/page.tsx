@@ -57,7 +57,7 @@ export default function Home() {
             </div>
             <div className="leading-tight">
               <div className="font-extrabold tracking-wide text-white text-sm sm:text-base">
-                BILLY SHULTAN
+                BILLY SHULTAN AL HADIY
               </div>
               <div className="text-[10px] font-bold tracking-widest text-orange-400 uppercase">
                 ELECTRICAL &amp; IOT ENGINEER

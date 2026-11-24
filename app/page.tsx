@@ -79,23 +79,25 @@ export default function Home() {
           </nav>
         </div>
       </header>
-
-      {/* 4. Hero Section */}
+{/* 4. Hero Section */}
       <section
         id="home"
-        className="max-w-7xl mx-auto px-6 pt-12 pb-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
+        className="max-w-7xl mx-auto px-6 pt-0 pb-20 lg:pt-2 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
       >
-        {/* Kiri: Foto Solo dalam Frame 3D Real Interaktif */}
+        {/* Kiri: Foto ID Card Lanyard 3D Menggantung & Bisa Ditarik */}
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: -30 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="lg:col-span-5 flex justify-center"
+          className="lg:col-span-5 flex flex-col items-center justify-start"
         >
           <SoloPhoto3D
-            className="w-full max-w-[420px] h-[410px] sm:h-[470px]"
-            scale={1.06}
+            className="w-full max-w-[460px] h-[440px] sm:h-[510px]"
+            scale={1.02}
           />
+          <span className="-mt-3 px-3 py-1 rounded-full bg-slate-900/75 border border-blue-900/60 text-[11px] font-mono text-slate-400">
+            ↕ Klik &amp; tarik kartu ID untuk mengayunkan
+          </span>
         </motion.div>
 
         {/* Kanan: Identitas, Typing Role & Ringkasan CV */}
